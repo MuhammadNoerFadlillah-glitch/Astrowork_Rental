@@ -8,7 +8,7 @@ function getGmailSmtpConfig(PDO $pdo): array
     $defaultSenderEmail = 'maulanasulthontijan@gmail.com';
     $envEmail = getenv('GMAIL_SMTP_USER') ?: $defaultSenderEmail;
     $envPass = getenv('GMAIL_SMTP_PASS') ?: '';
-    $envName = getenv('GMAIL_SMTP_NAME') ?: 'Nusantara Drive';
+    $envName = getenv('GMAIL_SMTP_NAME') ?: 'AstroRent';
 
     $email = trim((string)($rows['smtp_email'] ?? ''));
     $pass = trim((string)($rows['smtp_app_password'] ?? ''));
@@ -64,7 +64,7 @@ function sendGmailOtpEmail(string $toEmail, string $toName, string $otpCode, arr
 {
     $smtpUser = trim((string)($smtpConfig['email'] ?? ''));
     $smtpPass = trim((string)($smtpConfig['app_password'] ?? ''));
-    $fromName = str_replace(["\r", "\n"], '', trim((string)($smtpConfig['from_name'] ?? 'Nusantara Drive')));
+    $fromName = str_replace(["\r", "\n"], '', trim((string)($smtpConfig['from_name'] ?? 'AstroRent')));
     $host = (string)($smtpConfig['host'] ?? 'smtp.gmail.com');
     $port = (int)($smtpConfig['port'] ?? 465);
 
@@ -179,16 +179,16 @@ function sendGmailOtpEmail(string $toEmail, string $toName, string $otpCode, arr
             return ['success' => false, 'error' => "DATA gagal: {$msg}"];
         }
 
-        $subject = 'Kode OTP Reset Password - Nusantara Drive';
+        $subject = 'Kode OTP Reset Password - AstroRent';
         $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
         $encodedFromName = '=?UTF-8?B?' . base64_encode($fromName) . '?=';
-        $messageId = '<otp-' . bin2hex(random_bytes(8)) . '@nusantaradrive.local>';
+        $messageId = '<otp-' . bin2hex(random_bytes(8)) . '@astrorent.local>';
 
         $htmlBody = '<!DOCTYPE html><html lang="id"><body style="font-family:Arial,sans-serif;background:#f8fafc;padding:24px;color:#0f172a;">'
             . '<div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:16px;border:1px solid #e2e8f0;padding:28px;">'
-            . '<h2 style="margin:0 0 8px;color:#1d4ed8;">Nusantara Drive</h2>'
+            . '<h2 style="margin:0 0 8px;color:#1d4ed8;">AstroRent</h2>'
             . '<p style="margin:0 0 16px;font-size:14px;color:#475569;">Halo <strong>' . htmlspecialchars($safeToName, ENT_QUOTES, 'UTF-8') . '</strong>,</p>'
-            . '<p style="margin:0 0 16px;font-size:14px;line-height:1.6;">Kami menerima permintaan reset kata sandi untuk akun Anda yang terdaftar di <strong>Nusantara Drive</strong>. Gunakan kode OTP berikut untuk melanjutkan:</p>'
+            . '<p style="margin:0 0 16px;font-size:14px;line-height:1.6;">Kami menerima permintaan reset kata sandi untuk akun Anda yang terdaftar di <strong>AstroRent</strong>. Gunakan kode OTP berikut untuk melanjutkan:</p>'
             . '<div style="background:#eff6ff;border:2px dashed #3b82f6;border-radius:12px;padding:18px;text-align:center;margin:20px 0;">'
             . '<span style="font-size:32px;font-weight:800;letter-spacing:8px;color:#1e3a8a;font-family:monospace;">' . $safeOtp . '</span>'
             . '</div>'

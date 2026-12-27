@@ -114,7 +114,7 @@ function ensureSchemaUpgrades(PDO $pdo): void {
     $pdo->exec("CREATE TABLE IF NOT EXISTS settings (setting_key VARCHAR(50) PRIMARY KEY, setting_value VARCHAR(255) NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
     $pdo->exec("INSERT IGNORE INTO settings (setting_key, setting_value) VALUES ('late_fee_percent', '10')");
     $pdo->exec("INSERT IGNORE INTO settings (setting_key, setting_value) VALUES ('smtp_email', 'maulanasulthontijan@gmail.com')");
-    $pdo->exec("INSERT IGNORE INTO settings (setting_key, setting_value) VALUES ('smtp_from_name', 'Nusantara Drive')");
+    $pdo->exec("INSERT IGNORE INTO settings (setting_key, setting_value) VALUES ('smtp_from_name', 'AstroRent')");
 
     $pdo->exec("CREATE TABLE IF NOT EXISTS password_reset_otps (
         id INT(11) AUTO_INCREMENT PRIMARY KEY,
@@ -302,7 +302,7 @@ switch ($action) {
         $user = $uStmt->fetch();
 
         if (!$user) {
-            jsonError('Email tersebut belum terdaftar pada akun Nusantara Drive!');
+            jsonError('Email tersebut belum terdaftar pada akun AstroRent!');
         }
 
         // Batasi permintaan berulang maksimal setiap 60 detik
@@ -873,13 +873,13 @@ switch ($action) {
         requireAdmin();
         $smtpEmail = strtolower(trim($input['smtp_email'] ?? ''));
         $smtpAppPass = preg_replace('/\s+/', '', trim((string)($input['smtp_app_password'] ?? '')));
-        $smtpFromName = trim($input['smtp_from_name'] ?? 'Nusantara Drive');
+        $smtpFromName = trim($input['smtp_from_name'] ?? 'AstroRent');
 
         if ($smtpEmail === '' || !filter_var($smtpEmail, FILTER_VALIDATE_EMAIL)) {
             jsonError('Masukkan alamat email Gmail pengirim yang valid!');
         }
         if ($smtpFromName === '') {
-            $smtpFromName = 'Nusantara Drive';
+            $smtpFromName = 'AstroRent';
         }
 
         $upsert = $pdo->prepare("INSERT INTO settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)");

@@ -1,17 +1,199 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    background-color: #f8fafc;
+    background-color: #f4f4f5;
+    color: #18181b;
+    -webkit-font-smoothing: antialiased;
 }
 
 .member-card-bg {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
+    background: linear-gradient(135deg, #09090b 0%, #18181b 55%, #3f3f46 100%);
+}
+
+.porsche-hero-bg {
+    background: radial-gradient(circle at 75% 30%, rgba(82, 82, 91, 0.38) 0%, rgba(9, 9, 11, 0.96) 62%, #09090b 100%);
+}
+
+/* Slow ambient drift for background hero vehicle */
+@keyframes heroDrift {
+    0% {
+        transform: scale(1.06) translate3d(0px, 0px, 0px);
+    }
+    50% {
+        transform: scale(1.11) translate3d(-14px, -6px, 0px);
+    }
+    100% {
+        transform: scale(1.06) translate3d(0px, 0px, 0px);
+    }
+}
+
+.hero-kenburns {
+    animation: heroDrift 18s ease-in-out infinite;
+    transition: opacity 0.6s ease;
+}
+
+/* 3D Hologram Vehicle Stage */
+.porsche-holo-stage {
+    perspective: 1400px;
+}
+
+.porsche-holo-card {
+    --rx: 0deg;
+    --ry: 0deg;
+    --mx: 50%;
+    --my: 50%;
+    --holo-angle: 115deg;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transition: box-shadow 0.35s ease, border-color 0.35s ease;
+    will-change: transform;
+}
+
+.porsche-holo-layer-pop {
+    transform: translateZ(26px);
+}
+
+.porsche-holo-layer-mid {
+    transform: translateZ(14px);
+}
+
+@keyframes holoSweep {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Moving monochrome holographic foil & cursor specular highlight */
+.holo-foil {
+    background:
+        radial-gradient(
+            circle 260px at var(--mx) var(--my),
+            rgba(255, 255, 255, 0.36) 0%,
+            rgba(228, 228, 231, 0.14) 38%,
+            transparent 72%
+        ),
+        linear-gradient(
+            var(--holo-angle),
+            transparent 18%,
+            rgba(255, 255, 255, 0.06) 36%,
+            rgba(244, 244, 245, 0.22) 50%,
+            rgba(161, 161, 170, 0.08) 64%,
+            transparent 82%
+        );
+    background-size: 100% 100%, 240% 240%;
+    animation: holoSweep 7.5s ease-in-out infinite;
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+/* Fine architectural hologram grid */
+.holo-grid {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+}
+
+/* Continuous laser telemetry scanline */
+@keyframes holoScan {
+    0% {
+        transform: translateY(-120%);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.75;
+    }
+    85% {
+        opacity: 0.75;
+    }
+    100% {
+        transform: translateY(520%);
+        opacity: 0;
+    }
+}
+
+.holo-scanline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 22%;
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(255, 255, 255, 0.04) 45%,
+        rgba(255, 255, 255, 0.22) 50%,
+        rgba(255, 255, 255, 0.04) 55%,
+        transparent 100%
+    );
+    animation: holoScan 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    pointer-events: none;
+}
+
+/* Subtle floating reflection on car image inside hologram frame */
+@keyframes holoFloatImg {
+    0%, 100% {
+        transform: scale(1.03) translate3d(0, 0, 0);
+    }
+    50% {
+        transform: scale(1.06) translate3d(0, -4px, 0);
+    }
+}
+
+.holo-img-motion {
+    animation: holoFloatImg 8s ease-in-out infinite;
+    transition: opacity 0.35s ease, filter 0.35s ease;
+}
+
+.porsche-card {
+    --cx: 50%;
+    --cy: 50%;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.porsche-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 22px 42px -18px rgba(9, 9, 11, 0.26);
+    border-color: #a1a1aa;
+}
+
+.porsche-card-sheen {
+    background: radial-gradient(
+        circle 200px at var(--cx) var(--cy),
+        rgba(255, 255, 255, 0.28) 0%,
+        transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.porsche-card:hover .porsche-card-sheen {
+    opacity: 1;
+}
+
+.porsche-card-img {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.porsche-card:hover .porsche-card-img {
+    transform: scale(1.05);
 }
 
 .glass-nav {
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
 }
 
 @media print {

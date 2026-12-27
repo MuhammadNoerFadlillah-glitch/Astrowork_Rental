@@ -95,7 +95,7 @@ CREATE TABLE `settings` (
 INSERT INTO `settings` (`setting_key`, `setting_value`) VALUES
 ('late_fee_percent', '10'),
 ('smtp_email', 'maulanasulthontijan@gmail.com'),
-('smtp_from_name', 'Nusantara Drive');
+('smtp_from_name', 'AstroRent');
 
 -- --------------------------------------------------------
 
