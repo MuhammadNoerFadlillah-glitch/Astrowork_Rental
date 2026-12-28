@@ -1,0 +1,4 @@
+.env
+*.sql
+assets/img/docs/
+assets/img/payments/
