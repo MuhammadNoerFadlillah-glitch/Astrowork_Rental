@@ -1,3 +1,4 @@
+<?php // AstroRent - entry point ?>
 <!DOCTYPE html>
 <html lang="id">
 
